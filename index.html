@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Proposal 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.box {
+    background: rgba(255,255,255,0.95);
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    width: 85%;
+    max-width: 350px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    z-index: 2;
+}
+
+h1 {
+    color: #ff3366;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 12px 26px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #4CAF50;
+    color: white;
+}
+
+.no {
+    background: #f44336;
+    color: white;
+    position: absolute;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+    <h1 id="question">তন্ময়ী, তুমি আমাকে বিয়ে করবে? 💍</h1>
+    <button class="yes" onclick="nextStep()">Yes 💖</button>
+    <button class="no" id="noBtn">No 😜</button>
+</div>
+
+<script>
+let step = 0;
+
+// YES button logic
+function nextStep() {
+    const q = document.getElementById("question");
+
+    if (step === 0) {
+        q.innerHTML = "Really? 😍";
+        step++;
+    } else if (step === 1) {
+        q.innerHTML = "Think again 😢";
+        step++;
+    } else {
+        window.location.href = "congrats.html";
+    }
+}
+
+// NO button runs away 😈
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Floating hearts 💕
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
